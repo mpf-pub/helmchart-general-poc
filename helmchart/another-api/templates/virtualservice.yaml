@@ -1,0 +1,32 @@
+{{- if .Values.istio.virtualService.enabled -}}
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: {{ include "eks-application.fullname" . }}
+  labels:
+    {{- include "eks-application.labels" . | nindent 4 }}
+  {{- with .Values.istio.virtualService.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  hosts:
+    {{- toYaml .Values.istio.virtualService.hosts | nindent 4 }}
+  gateways:
+    {{- toYaml .Values.istio.virtualService.gateways | nindent 4 }}
+  http:
+    {{- if .Values.istio.virtualService.http }}
+    {{- toYaml .Values.istio.virtualService.http | nindent 4 }}
+    {{- else if .Values.istio.virtualService.defaultRoute.enabled }}
+    - match:
+        - uri:
+            prefix: {{ .Values.istio.virtualService.defaultRoute.prefix | quote }}
+      route:
+        - destination:
+            host: {{ include "eks-application.serviceHost" . | quote }}
+            port:
+              number: {{ .Values.istio.virtualService.defaultRoute.port }}
+    {{- else }}
+    []
+    {{- end }}
+{{- end }}

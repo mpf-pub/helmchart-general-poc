@@ -1,0 +1,12 @@
+# Region-specific overrides for my-api.
+# Example file name in use: values.us-east-1.yaml
+
+region: us-east-1
+
+serviceAccount:
+  annotations: {}
+  # eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/my-api-role
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

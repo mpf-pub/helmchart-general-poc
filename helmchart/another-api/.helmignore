@@ -1,0 +1,8 @@
+.git/
+.github/
+.agents/
+.codex/
+*.tmp
+*.bak
+*.swp
+README.md

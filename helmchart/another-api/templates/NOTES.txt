@@ -1,0 +1,19 @@
+Thank you for installing {{ include "eks-application.fullname" . }}.
+
+Rendered resources:
+- Deployment
+{{- if .Values.serviceAccount.create }}
+- ServiceAccount
+{{- end }}
+{{- if .Values.service.enabled }}
+- Service
+{{- end }}
+{{- if .Values.autoscaling.enabled }}
+- HorizontalPodAutoscaler
+{{- end }}
+{{- if .Values.istio.virtualService.enabled }}
+- Istio VirtualService
+{{- end }}
+{{- if .Values.istio.destinationRule.enabled }}
+- Istio DestinationRule
+{{- end }}

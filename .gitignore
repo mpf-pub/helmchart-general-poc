@@ -1,0 +1,11 @@
+.DS_Store
+*.swp
+*.tmp
+
+# Helm packaging
+*.tgz
+charts/
+
+# Local tooling
+.idea/
+.vscode/
